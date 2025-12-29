@@ -25,6 +25,7 @@ export default function FileContextMenu({
   onDelete,
   position,
 }: FileContextMenuProps) {
+  
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

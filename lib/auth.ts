@@ -36,10 +36,6 @@ export const authOptions = {
     async signIn({ user, account }: any) {
       if (account?.provider === "google" && user) {
         try {
-          // Sync user with backend and get backend JWT
-          console.log("Syncing user with backend...");
-          console.log("API URL:", process.env.NEXT_PUBLIC_API_URL);
-
           const response = await axios.post(
             `${process.env.NEXT_PUBLIC_API_URL}/users/sync`,
             {
@@ -50,9 +46,8 @@ export const authOptions = {
             }
           );
 
-          // Store backend JWT token in user object
           user.googleId = account.providerAccountId;
-          user.backendToken = response.data.token; // Store backend JWT
+          user.backendToken = response.data.token;
 
           console.log("Backend JWT token:", response.data.token);
         } catch (error) {

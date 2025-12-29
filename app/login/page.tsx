@@ -1,7 +1,8 @@
-'use client';
+"use client";
 
-import {signIn} from 'next-auth/react';
-import Image from 'next/image';
+import { signIn } from "next-auth/react";
+import Image from "next/image";
+import Logo from "@/public/logo";
 
 export default function LoginPage() {
   return (
@@ -9,8 +10,8 @@ export default function LoginPage() {
       <div className="bg-gray-800/50 backdrop-blur-xl p-12 rounded-2xl shadow-2xl max-w-md w-full border border-gray-700">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-2xl">📁</span>
+            <div className="w-10 h-10 bg-white flex items-center rounded-full justify-center">
+              <Logo className="w-6 h-6 text-white" />
             </div>
             <h1 className="text-3xl font-bold text-white">Drive</h1>
           </div>
@@ -20,8 +21,7 @@ export default function LoginPage() {
         </div>
 
         <button
-          onClick={() => signIn('google', { callbackUrl: '/dashboard' })}
-          
+          onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
           className="w-full bg-white hover:bg-gray-100 text-gray-900 font-semibold py-4 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
         >
           <svg className="w-6 h-6" viewBox="0 0 24 24">

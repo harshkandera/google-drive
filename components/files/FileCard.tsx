@@ -18,12 +18,10 @@ export default function FileCard({ file, onMenuClick }: FileCardProps) {
   return (
     <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 hover:bg-gray-750 hover:border-blue-500/50 transition-all duration-200 group relative">
       <div className="flex items-start gap-3">
-        {/* File Icon */}
         <div className="flex-shrink-0 mt-0.5">
           <FileIcon type={getFileIconType(file.mimeType)} />
         </div>
 
-        {/* File Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <h3 className="text-white font-medium truncate leading-tight">
@@ -44,7 +42,6 @@ export default function FileCard({ file, onMenuClick }: FileCardProps) {
             <span>{formatRelativeTime(file.createdAt)}</span>
           </div>
 
-          {/* Shared Info */}
           {file.sharedWith && file.sharedWith.length > 0 && (
             <div className="flex items-center gap-1.5 mt-3 pt-3 border-t border-gray-700">
               <Users className="w-4 h-4 text-blue-400 flex-shrink-0" />

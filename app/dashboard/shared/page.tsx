@@ -14,8 +14,11 @@ export default function SharedPage() {
 
   const fetchSharedFiles = async () => {
     try {
+
       const response = await api.get("/files/shared");
+
       setFiles(response.data.data);
+      
     } catch (error) {
       console.error("Error fetching shared files:", error);
     } finally {

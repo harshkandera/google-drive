@@ -8,7 +8,6 @@ import Sidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
 import FileList from "@/components/files/FileList";
 import UploadButton from "@/components/files/UploadButton";
-import { Filter } from "lucide-react";
 
 export default function DashboardPage() {
   

@@ -33,6 +33,7 @@ export default function UploadButton({ onUploadComplete }: UploadButtonProps) {
       }
 
       onUploadComplete();
+      
     } catch (error: any) {
       console.error("Upload error:", error);
       alert(error.response?.data?.error || "Failed to upload file");

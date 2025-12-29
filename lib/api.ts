@@ -9,7 +9,6 @@ const api = axios.create({
   withCredentials: true,
 });
 
-// Attach NextAuth JWT token
 api.interceptors.request.use(async (config) => {
   if (typeof window !== "undefined") {
     const session = await getSession();
@@ -24,7 +23,6 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
-// ❌ NO REDIRECTS HERE
 api.interceptors.response.use(
   (response) => response,
   (error) => {

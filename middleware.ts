@@ -7,12 +7,10 @@ export default auth((req) => {
   const isOnLogin = req.nextUrl.pathname.startsWith("/login");
   const isOnHome = req.nextUrl.pathname === "/";
 
-  // Redirect to login if trying to access dashboard without authentication
   if (isOnDashboard && !isLoggedIn) {
     return NextResponse.redirect(new URL("/login", req.nextUrl));
   }
 
-  // Redirect to dashboard if already logged in and on login page or home
   if (isLoggedIn && (isOnLogin || isOnHome)) {
     return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
   }

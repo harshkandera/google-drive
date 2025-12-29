@@ -27,7 +27,6 @@ export default function FileList({ files, onRefresh }: FileListProps) {
 
   const handleMenuClick = (file: FileItem) => {
     setSelectedFile(file);
-    // Position menu near cursor
     const event = window.event as MouseEvent;
     setMenuPosition({ x: event.clientX, y: event.clientY });
     setShowMenu(true);
@@ -40,7 +39,6 @@ export default function FileList({ files, onRefresh }: FileListProps) {
       const response = await api.get(`/files/${selectedFile._id}/download`);
       const url = response.data.data.url;
 
-      // Open download URL
       window.open(url, "_blank");
     } catch (error: any) {
       alert(error.response?.data?.error || "Failed to download file");

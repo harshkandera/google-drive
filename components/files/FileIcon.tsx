@@ -20,6 +20,7 @@ export default function FileIcon({
   type,
   className = "w-10 h-10",
 }: FileIconProps) {
+  
   const iconClass = `${className} text-blue-400`;
 
   switch (type) {
